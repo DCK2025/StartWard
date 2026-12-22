@@ -12,14 +12,17 @@
 
 <br/>
 
-版本 2.0 &nbsp;·&nbsp; Windows &nbsp;·&nbsp; Android &nbsp;·&nbsp; Web &nbsp;·&nbsp; 微信 `DCK-2026`
+[![Version](https://img.shields.io/badge/version-2.0-2f81f7?style=for-the-badge&logo=git&logoColor=white)](https://github.com/DCK2025/StartWard/releases)
+[![Platform](https://img.shields.io/badge/Windows%20%C2%B7%20Android%20%C2%B7%20Web-3fb950?style=for-the-badge&logo=windows&logoColor=white)](#)
+[![Website](https://img.shields.io/badge/website-dck2025.github.io%2FStartWard-8957e5?style=for-the-badge&logo=googlechrome&logoColor=white)](https://dck2025.github.io/StartWard/)
+[![WeChat](https://img.shields.io/badge/WeChat-DCK--2026-07c160?style=for-the-badge&logo=wechat&logoColor=white)](#联系与开源计划)
 
 <br/>
 
-[在线体验](https://dck2025.github.io/StartWard/) &nbsp;·&nbsp;
-[下载电脑端](https://github.com/DCK2025/StartWard/releases/latest/download/StartWardSetup.exe) &nbsp;·&nbsp;
-[下载手机端](https://github.com/DCK2025/StartWard/releases/latest/download/StartWardSetup.apk) &nbsp;·&nbsp;
-[联系作者](#联系与开源计划)
+[**在线体验**](https://dck2025.github.io/StartWard/) &nbsp;·&nbsp;
+[**下载电脑端**](https://github.com/DCK2025/StartWard/releases/latest/download/StartWardSetup.exe) &nbsp;·&nbsp;
+[**下载手机端**](https://github.com/DCK2025/StartWard/releases/latest/download/StartWardSetup.apk) &nbsp;·&nbsp;
+[**联系作者**](#联系与开源计划)
 
 </div>
 
