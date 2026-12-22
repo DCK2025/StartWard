@@ -171,6 +171,9 @@
         .card-foot{flex-wrap:wrap}
         .card-foot .cta{width:100%}
       }
+      .footer-oss{margin:8px 0 0;color:rgba(255,255,255,.34);font-size:12.5px;line-height:1.7}
+      .footer-oss a{color:rgba(255,255,255,.58);text-decoration:underline;text-underline-offset:3px;transition:color .25s}
+      .footer-oss a:hover{color:#fff}
     </style>
   </head>
   <body class="page-home">
@@ -591,6 +594,7 @@
       </div>
       <div class="container footer-bottom">
         <p data-i18n="footer.copy">© 2026 StartWard 开放社区 保留所有权利</p>
+        <p class="footer-oss"><span data-i18n="footer.oss">本站与客户端基于开源项目 Memos（MIT License）二次开发</span> · <a href="licenses.html" data-i18n="footer.ossLink">开源致谢</a></p>
       </div>
     </footer>
     <script>
@@ -752,7 +756,9 @@
           "footer.v": "Version 2.0",
           "footer.updated": "Updated 2026.12",
           "footer.plat": "Windows · Android · Web",
-          "footer.copy": "© 2026 StartWard. All rights reserved."
+          "footer.copy": "© 2026 StartWard. All rights reserved.",
+          "footer.oss": "Website and clients are based on the open-source project Memos (MIT License)",
+          "footer.ossLink": "Open-source credits"
         };
 
         var root = document.documentElement;

@@ -340,9 +340,52 @@ StartWard 只想做一个**干干净净的内容社区**，所以有些事从一
 
 ---
 
+## 📜 开源致谢
+
+StartWard 开放社区 **不是从零开始的**。本站与桌面端、手机端的界面和核心服务，是在开源项目 **[Memos](https://github.com/usememos/memos)** 的基础上二次开发而来的。在此向 Memos 的作者与社区，以及所有提供基础能力的开源项目致以诚挚的感谢。
+
+| 项目 | 用途 | 许可证 |
+|:--|:--|:--|
+| [**Memos**](https://github.com/usememos/memos) | 本站与客户端所基于的开源项目 | **MIT** · Copyright (c) 2025 Memos |
+| [@usememos/ui](https://github.com/usememos/ui) | 界面组件库 | MIT |
+| React · Tailwind CSS · Electron · Capacitor | 前端与客户端基础框架 | MIT |
+| Go · SQLite | 服务端语言与数据存储 | BSD-3-Clause · Public Domain |
+
+我们在原项目基础上所做的修改包括：更名与品牌视觉替换、界面与深浅主题定制、页面结构调整、功能的增补与裁剪、Windows 桌面端与 Android 手机端的封装等。原项目的版权与许可声明均予保留。
+
+**Memos 所使用的 MIT 许可证原文：**
+
+```text
+MIT License
+
+Copyright (c) 2025 Memos
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+完整说明见官网 [开源致谢](https://dck2025.github.io/StartWard/licenses.html)。「Memos」名称与标识归其权利人所有，StartWard 与 Memos 原项目之间不存在隶属、合作或背书关系。
+
+---
+
 ## 💬 源码与联系
 
-本项目目前以**成品客户端 + 在线服务**的形式公开发布，仓库内为官网静态页面。
+本项目目前以**成品客户端 + 在线服务**的形式公开发布，仓库内为官网静态页面。StartWard 基于开源项目 Memos（MIT License）二次开发，如需获取对应源码，我们会在提供时一并附上原始的 LICENSE 与版权声明。
 
 - 📦 想要 **完整源代码**（前端 / 后端 / 数据库结构 / 桌面端与手机端工程）
 - 🛠️ 想 **二次开发、定制部署、独立搭建一套自己的社区**

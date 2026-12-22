@@ -137,6 +137,21 @@
       h1 { font-size: 25px; }
       body { font-size: 14.5px; }
     }
+    .page p a, .page li a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+    pre.license {
+      margin: 16px 0 20px;
+      padding: 18px 20px;
+      background: var(--well);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--muted);
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 12.5px;
+      line-height: 1.75;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .tagline { color: var(--muted); font-size: 13px; margin: -4px 0 14px; }
   </style>
 </head>
 <body>
@@ -209,9 +224,13 @@
     <p>9.2 本协议的最终解释权在法律允许的范围内归本站运营方所有。</p>
     <p>9.3 如你对本协议有任何疑问，可通过站内反馈渠道与我们联系。</p>
 
+    <h2>开源致谢</h2>
+    <p>StartWard 开放社区 的界面与核心服务基于开源项目 <strong>Memos</strong>（<a href="https://github.com/usememos/memos" target="_blank" rel="noopener noreferrer">github.com/usememos/memos</a>）二次开发，遵循 MIT License（Copyright (c) 2025 Memos）。我们在其基础上进行了更名、界面与功能定制等修改，并保留原项目的版权与许可声明。</p>
+    <p>Memos 及本软件所使用的其他开源组件的完整许可文本，请见 <a href="licenses.html">开源致谢</a>。</p>
+
     <div class="footer">
       <span>StartWard 开放社区</span>
-      <span><a href="privacy.html">隐私政策</a></span>
+      <span><a href="privacy.html">隐私政策</a> · <a href="licenses.html">开源致谢</a></span>
     </div>
   </main>
 </body>
