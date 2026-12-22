@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/startward-logo.svg" width="78" height="78" alt="StartWard" />
+<img src="assets/startward-icon.png" width="88" height="88" alt="StartWard" />
 
 # StartWard 开放社区
 
