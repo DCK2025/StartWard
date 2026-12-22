@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>StartWard 开放社区</title>
+    <meta name="description" content="StartWard 开放社区：一个开放、友善的社区平台，提供 Windows 电脑端与 Android 手机端客户端下载。" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="author" content="StartWard 开放社区" />
+    <link rel="icon" href="favicon.ico" type="image/x-icon" />
+    <link rel="icon" type="image/png" href="assets/startward-icon.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="preload" href="assets/manrope-e310b55a7f.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/styles-V2N2JPJI.css" />
+    <script>
+      // 在首帧之前决定动效模式；脚本 2.5 秒内未接管时恢复静态显示，避免内容被隐藏
+      (function (d) {
+        var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        d.classList.add(reduce ? 'no-motion' : 'js-motion');
+        setTimeout(function () { if (!d.classList.contains('motion-ready')) d.classList.remove('js-motion'); }, 2500);
+      })(document.documentElement);
+    </script>
+    <script defer src="assets/main-UG5YFVUV.js"></script>
+    <script defer src="assets/scrollbar.js"></script>
+    <style>
+      /* 关于社区 */
+      .section-details{padding:48px 0 0;scroll-margin-top:calc(var(--header) + 24px)}
+      .section-download:before{display:none}
+      .about-intro{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:start;gap:24px 72px}
+      .about-title{margin:0;font-size:40px;font-weight:500;line-height:1.25;letter-spacing:-.01em}
+      .about-quote{margin-top:18px;color:var(--text-3);font-size:15px;letter-spacing:.06em}
+      .about-stats{display:flex;flex-wrap:wrap;gap:20px 40px;margin-top:40px}
+      .about-stats b{display:block;font-size:32px;font-weight:500;line-height:1.1;color:#fff}
+      .about-stats span{display:block;margin-top:8px;color:var(--text-4);font-size:13px}
+      .about-copy{display:flex;flex-direction:column;gap:14px;padding-top:6px}
+      .about-copy>p{color:var(--text-2);font-size:15px;line-height:1.95}
+      .about-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 36px;margin:28px 0 0;padding:0;list-style:none}
+      .about-checks li{position:relative;padding-left:24px;color:var(--text-3);font-size:14px;line-height:1.6;white-space:nowrap}
+      .about-checks li:before{content:"";position:absolute;left:1px;top:4px;width:6px;height:11px;border:solid rgba(255,255,255,.44);border-width:0 1.8px 1.8px 0;transform:rotate(42deg)}
+
+      /* 详情介绍 */
+      .about-intro + .details-head{margin-top:200px}
+      .details-head{max-width:780px}
+      .details-eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:18px;color:var(--text-4);font-family:var(--mono);font-size:12px;letter-spacing:.16em}
+      .details-eyebrow:before{content:"";width:24px;height:1px;background:var(--line-2)}
+      .detail-list{margin-top:64px;border-top:1px solid var(--line)}
+      .detail-item{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:start;gap:28px 64px;padding:76px 0;border-bottom:1px solid var(--line);scroll-margin-top:calc(var(--header) + 24px)}
+      /* 左栏：名称、简介、规格、标签、下载入口 */
+      .detail-aside{display:flex;flex-direction:column;align-items:flex-start}
+      .detail-aside .platform-icon{width:52px;height:52px;margin-bottom:22px;border-radius:14px}
+      .detail-name{display:flex;align-items:baseline;gap:10px;font-size:26px;font-weight:600;letter-spacing:-.01em}
+      .detail-name em{font-style:normal}
+      .detail-name span{color:var(--text-4);font-family:var(--mono);font-size:13px;font-weight:400;letter-spacing:.08em;text-transform:uppercase}
+      .detail-tagline{margin-top:12px;max-width:360px;color:var(--text-2);font-size:15px;line-height:1.75}
+      .detail-desc{margin:12px 0 0;max-width:390px;color:var(--text-3);font-size:14px;line-height:1.85}
+      .detail-specs{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:0 22px;width:100%;max-width:390px;margin:26px 0 0;padding:0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.5}
+      .detail-specs dt,.detail-specs dd{margin:0;padding:11px 0;border-bottom:1px solid var(--line)}
+      .detail-specs dt{color:var(--text-4);white-space:nowrap}
+      .detail-specs dd{color:var(--text-2)}
+      .detail-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+      .detail-tags span{padding:5px 11px;border:1px solid var(--line);border-radius:999px;color:var(--text-3);font-size:12.5px;line-height:1.4;white-space:nowrap}
+      .detail-link{display:inline-flex;align-items:center;gap:8px;margin-top:28px;padding:11px 18px 11px 20px;border:1px solid var(--line-2);border-radius:999px;color:var(--text);font-size:14px;line-height:1.4;transition:color .2s,border-color .2s,background .2s}
+      .detail-link svg{width:16px;height:16px;transition:transform .3s var(--ease)}
+      .detail-link:hover{color:#fff;border-color:rgba(255,255,255,.42);background:#ffffff0d}
+      .detail-link:hover svg{transform:translateY(2px)}
+      /* 右栏：错落的卡片布局 7/5 + 5/7 */
+      .feat-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+      .feat{position:relative;display:flex;flex-direction:column;padding:22px 24px 20px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#0c0c0e 0%,#09090a 100%);overflow:hidden;transition:border-color .3s,transform .4s var(--ease),background .4s,box-shadow .4s}
+      .feat:before{content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;background:radial-gradient(340px circle at var(--mx,78%) var(--my,0%),rgba(255,255,255,.08),transparent 65%);opacity:0;transition:opacity .4s;pointer-events:none}
+      .feat>*{position:relative;z-index:1}
+      .feat:hover{border-color:rgba(255,255,255,.24);transform:translateY(-3px);background:linear-gradient(180deg,#111113 0%,#0a0a0c 100%);box-shadow:0 22px 44px -28px rgba(0,0,0,.95)}
+      .feat:hover:before{opacity:1}
+      .feat-wide{grid-column:span 7}
+      .feat-narrow{grid-column:span 5}
+      .feat-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+      .feat-idx{color:var(--text-4);font-family:var(--mono);font-size:12px;letter-spacing:.08em;transition:color .3s}
+      .feat:hover .feat-idx{color:var(--text-2)}
+      .feat-ico{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:10px;background:#0f0f11;color:var(--text-2);transition:color .3s,border-color .3s,background .3s}
+      .feat:hover .feat-ico{color:#fff;border-color:rgba(255,255,255,.28);background:#161618}
+      .feat-ico svg{width:18px;height:18px}
+      .feat h4{margin:0;font-size:17px;font-weight:600;letter-spacing:-.005em;color:var(--text);transition:color .3s}
+      .feat:hover h4{color:#fff}
+      .feat-desc{margin:9px 0 0;color:var(--text-3);font-size:14px;line-height:1.78;transition:color .3s}
+      .feat:hover .feat-desc{color:var(--text-2)}
+      .feat-art{margin-top:auto;padding-top:18px;border-top:1px dashed var(--line);color:#fff;transition:border-color .35s,transform .5s var(--ease),filter .4s}
+      .feat-art svg{display:block;width:100%;height:auto;transition:transform .5s var(--ease)}
+      .feat:hover .feat-art{border-top-color:rgba(255,255,255,.22);transform:translateY(-2px);filter:drop-shadow(0 8px 16px rgba(255,255,255,.07))}
+      .feat:hover .feat-art svg{transform:scale(1.018)}
+      .feat:hover .feat-art .fa-blink{animation:faBlink 1.5s ease-in-out infinite}
+      @keyframes faBlink{0%,100%{opacity:.45}50%{opacity:1}}
+      .feat:hover .feat-art .fa-slide{transform:translateX(5px)}
+      .feat-art .fa-slide{transition:transform .5s var(--ease)}
+      .feat-use{display:flex;align-items:flex-start;gap:8px;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);color:var(--text-4);font-size:13px;line-height:1.65}
+      .feat-use b{flex:none;margin-top:1px;padding:1px 7px;border:1px solid var(--line);border-radius:6px;color:var(--text-3);font-size:11.5px;font-weight:500;line-height:1.6;letter-spacing:.02em;transition:color .3s,border-color .3s,background .3s}
+      .feat:hover .feat-use b{color:#fff;border-color:rgba(255,255,255,.3);background:#ffffff0d}
+      .detail-docs{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;padding-top:28px}
+      .detail-docs-label{margin-right:4px;color:var(--text-4);font-size:13.5px}
+      .detail-docs a{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border:1px solid var(--line-2);border-radius:999px;color:var(--text-2);font-size:13.5px;line-height:1.4;transition:border-color .2s,color .2s,background .2s}
+      .detail-docs a:after{content:"\2197";font-size:11px;opacity:.6}
+      .detail-docs a:hover{color:#fff;border-color:rgba(255,255,255,.45);background:#ffffff0d}
+      .brand{display:flex;align-items:center;gap:10px;color:#fff;font-size:20px;font-weight:600;letter-spacing:.01em}
+      .brand img{width:32px;height:32px;object-fit:contain}
+      .app-icon img{width:100%;height:100%;object-fit:contain}
+      .footer-brand img{width:32px;height:32px;object-fit:contain;border-radius:0}
+      /* 语言切换（同页切换，不依赖子页面） */
+      button.lang-link{appearance:none;-webkit-appearance:none;background:none;border:0;padding:0 2px;font-family:inherit;cursor:pointer;letter-spacing:.04em}
+      /* 下载卡片：保持原有样式，悬浮时同款光斑与描边反馈（卡片本身不位移） */
+      .platform-card{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;padding:28px;border:1px solid var(--line-2);border-radius:20px;background:#0a0a0b;transition:border-color .3s,background .35s,box-shadow .35s}
+      .platform-card:before{content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.075),transparent 65%);opacity:0;transition:opacity .4s;pointer-events:none}
+      .platform-card>*{position:relative;z-index:1}
+      .platform-card:hover{border-color:rgba(255,255,255,.24);background:#0d0d0f;box-shadow:0 22px 44px -28px rgba(0,0,0,.95)}
+      .platform-card:hover:before{opacity:1}
+      .platform-card:hover .platform-icon{color:#fff;border-color:rgba(255,255,255,.28);background:#161618}
+      .platform-card .platform-icon{transition:color .3s,border-color .3s,background .3s}
+      .platform-card:hover h3{color:#fff}
+      .platform-card .card-points li{transition:color .3s}
+      .platform-card:hover .card-points li{color:var(--text)}
+      .platform-card .card-points li:before{transition:border-color .3s}
+      .platform-card:hover .card-points li:before{border-color:rgba(255,255,255,.8)}
+      .platform-icon{display:grid;place-items:center;width:56px;height:56px;margin-bottom:20px;border:1px solid var(--line);border-radius:14px;background:#0f0f10;color:#f4f5f8}
+      .platform-icon svg{width:28px;height:28px}
+      .platform-card h3{font-size:20px;font-weight:600}
+      .platform-card .notice{margin-top:12px}
+      .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;width:100%}
+      .card-badge{display:flex;flex-direction:column;align-items:flex-end;text-align:right;padding-top:16px}
+      .card-badge span{color:var(--text-4);font-size:12.5px}
+      .footer-about{max-width:440px;color:var(--text-3);font-size:14px;line-height:1.8}
+      .footer-brand{gap:12px}
+      .footer-brand .footer-logo{margin-bottom:6px}
+      .card-points{display:flex;flex-direction:column;gap:9px;width:100%;margin:20px 0 0;padding:18px 0 0;list-style:none;border-top:1px solid var(--line)}
+      .card-points li{position:relative;padding-left:22px;color:var(--text-2);font-size:14px;line-height:1.65}
+      .card-points li:before{content:"";position:absolute;left:2px;top:5px;width:5px;height:9px;border:solid rgba(255,255,255,.55);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+      .card-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+      .card-meta{display:flex;flex-wrap:wrap;gap:8px}
+      .card-meta span{padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--text-3);font-size:12px;line-height:1.5;white-space:nowrap}
+      .platform-card .cta{margin-top:0;flex:none}
+      .download-grid.platforms-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;max-width:1120px;margin:80px auto 0}
+      .download-grid.platforms-grid>:last-child{grid-column:auto}
+      .hero-index.two{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1080px}
+      @media (max-width:999px){
+        .site-nav{display:flex;gap:10px}
+        .site-nav a{padding:4px 6px;font-size:14px}
+        .site-nav a:after{left:6px;right:6px}
+        .header-actions{display:none}
+        .detail-item{grid-template-columns:1fr;gap:32px;padding:48px 0}
+        .detail-tagline,.detail-desc,.detail-specs{max-width:560px}
+        .about-intro{grid-template-columns:1fr;gap:28px}
+        .about-title{font-size:32px}
+      }
+      @media (max-width:679px){
+        .brand span{font-size:16px;white-space:nowrap}
+        .site-nav{gap:4px}
+        .site-nav a{font-size:13px;padding:4px}
+      }
+      @media (max-width:760px){
+        .download-grid.platforms-grid{grid-template-columns:1fr}
+        .hero-index.two{grid-template-columns:1fr;gap:8px}
+        .feat-grid{grid-template-columns:1fr}
+        .feat-wide,.feat-narrow{grid-column:auto}
+        .detail-list{margin-top:40px}
+        .detail-name{font-size:22px}
+        .about-title{font-size:27px}
+        .about-intro + .details-head{margin-top:96px}
+        .footer-nav{flex-wrap:wrap;gap:32px 40px}
+        .footer-column{flex:1 1 40%}
+        .about-checks{grid-template-columns:1fr;gap:16px}
+        .about-checks li{white-space:normal}
+      }
+      @media (max-width:560px){
+        .card-foot{flex-wrap:wrap}
+        .card-foot .cta{width:100%}
+      }
+    </style>
+  </head>
+  <body class="page-home">
+    <a class="skip-link" href="#main" data-i18n="skip">跳到正文</a>
+    <header class="site-header" data-header>
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="StartWard 开放社区 首页" data-i18n-aria="brandHome"><img src="assets/startward-logo.svg" alt="" width="32" height="32" /><span data-i18n="brand">StartWard 开放社区</span></a>
+        <nav class="site-nav" aria-label="主导航" data-i18n-aria="navMain">
+          <a href="#main" data-i18n="nav.home">首页</a>
+          <a href="#details" data-nav="details" data-i18n="nav.about">关于</a>
+          <a href="#pc" data-nav="pc" data-i18n="nav.pc">电脑端</a>
+          <a href="#mobile" data-nav="mobile" data-i18n="nav.mobile">手机端</a>
+          <a href="#download" data-nav="download" data-i18n="nav.download">下载</a>
+        </nav>
+        <div class="header-actions">
+          <button class="lang-link" id="langToggle" type="button" lang="en" aria-label="Switch to English">EN</button>
+          <a class="cta cta-small" href="https://wml.niuclande.cn" target="_blank" rel="noopener noreferrer"><span data-i18n="cta.web">使用网页端</span><span class="cta-arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span></a>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero" data-hero aria-labelledby="hero-title">
+        <canvas class="cosmos" data-cosmos data-wordmark="data:text/plain;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20140%2034%22%20role%3D%22img%22%20aria-label%3D%22StartWard%22%3E%0A%20%20%3Ctitle%3EStartWard%3C%2Ftitle%3E%0A%20%20%3Ctext%20x%3D%222%22%20y%3D%2227%22%20fill%3D%22%23f4f5f8%22%20font-family%3D%22Manrope%2C%20Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22650%22%20letter-spacing%3D%22.1%22%3EStartWard%3C%2Ftext%3E%0A%3C%2Fsvg%3E" aria-hidden="true"></canvas>
+        <div class="hero-content container" data-hero-content>
+          <h1 id="hero-title" class="hero-title" data-intro data-i18n="hero.title">StartWard 开放社区</h1>
+          <p class="hero-lede" data-intro data-i18n="hero.lede">一个开放、友善的社区平台，记录生活、分享兴趣、连接彼此。电脑端与手机端客户端均已开放下载。</p>
+          <div class="hero-actions" data-intro>
+            <a class="cta cta-solid" href="https://wml.niuclande.cn" target="_blank" rel="noopener noreferrer"><span data-i18n="cta.web">使用网页端</span><span class="cta-arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span></a>
+            <a class="cta" href="download/StartWardSetup.exe" download><span data-i18n="cta.pcDown">电脑端下载</span><span class="cta-arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span></a>
+            <a class="cta" href="download/StartWardSetup.apk" download><span data-i18n="cta.mobileDown">手机端下载</span><span class="cta-arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span></a>
+          </div>
+        </div>
+        <nav class="hero-index container two" aria-label="版本导航" data-i18n-aria="navClients">
+          <a href="#pc"><strong data-i18n="heroIdx.pc">电脑端</strong><span data-i18n="heroIdx.pcSub">查看电脑端详情介绍</span></a>
+          <a href="#mobile"><strong data-i18n="heroIdx.mobile">手机端</strong><span data-i18n="heroIdx.mobileSub">查看手机端详情介绍</span></a>
+          <a href="https://wml.niuclande.cn" target="_blank" rel="noopener noreferrer"><strong data-i18n="heroIdx.web">网页端</strong><span data-i18n="heroIdx.webSub">在线使用，无需下载</span></a>
+        </nav>
+      </section>
+
+      <section id="details" class="section section-details" aria-labelledby="details-title">
+        <div class="container">
+          <div class="about-intro" data-reveal>
+            <div class="about-head">
+              <p class="details-eyebrow" data-i18n="about.eyebrow">关于 StartWard</p>
+              <h2 id="about-title" class="about-title" data-i18n="about.title">一个开放、友善的<br />社区平台</h2>
+              <p class="about-quote" data-i18n="about.quote">记录生活 · 分享兴趣 · 连接彼此</p>
+              <div class="about-stats">
+                <div><b>3</b><span data-i18n="about.s1">端同步</span></div>
+                <div><b>6</b><span data-i18n="about.s2">兴趣方向</span></div>
+                <div><b>0</b><span data-i18n="about.s3">广告与算法推荐</span></div>
+              </div>
+            </div>
+            <div class="about-copy">
+              <p data-i18n="about.p">StartWard 是一个面向普通人的社区平台。写下此刻的想法，分享喜欢的照片，或者只是安静地逛逛别人的日常。内容按时间自然流动，不做算法推荐，也没有广告打扰。</p>
+              <ul class="about-checks">
+                <li data-i18n="about.c1">发布图文动态，记录当下</li>
+                <li data-i18n="about.c2">按兴趣分类浏览内容</li>
+                <li data-i18n="about.c3">用标签整理，发现同好</li>
+                <li data-i18n="about.c4">评论与回应，认真交流</li>
+                <li data-i18n="about.c5">个人主页按时间归档</li>
+                <li data-i18n="about.c6">搜索找回旧内容</li>
+                <li data-i18n="about.c7">电脑端、手机端、网页端同步</li>
+                <li data-i18n="about.c8">深浅主题一键切换</li>
+                <li data-i18n="about.c9">没有广告与诱导分享</li>
+                <li data-i18n="about.c10">内容按时间自然流动</li>
+                <li data-i18n="about.c11">图片与文字自由搭配</li>
+                <li data-i18n="about.c12">开放、友善的交流氛围</li>
+              </ul>
+            </div>
+          </div>
+          <div class="details-head" data-reveal>
+            <p class="details-eyebrow" data-i18n="details.eyebrow">详情介绍</p>
+            <h2 id="details-title" class="section-title" data-i18n="details.title">电脑端与手机端</h2>
+            <p class="section-lede" data-i18n="details.lede">同一片社区，两种打开方式。先了解各端的能力，再选择适合你的版本下载。</p>
+          </div>
+          <div class="detail-list">
+            <article id="pc" class="detail-item" data-reveal>
+              <div class="detail-aside">
+                <div class="platform-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                </div>
+                <h3 class="detail-name"><em data-i18n="pc.name">电脑端</em> <span>Windows</span></h3>
+                <p class="detail-tagline" data-i18n="pc.tagline">大屏沉浸浏览，为桌面使用打造的完整社区体验。</p>
+                <p class="detail-desc" data-i18n="pc.desc">为 Windows 10 及以上系统独立打造的客户端，不必先打开浏览器。装好之后它就是一个随时可用的窗口：宽屏排版、持续加载、深浅主题，以及一次设置就能用到底的安装向导。</p>
+                <dl class="detail-specs">
+                  <dt data-i18n="spec.installer">安装包</dt><dd>StartWardSetup.exe</dd>
+                  <dt data-i18n="spec.system">系统要求</dt><dd data-i18n="pc.req">Windows 10 及以上</dd>
+                  <dt data-i18n="spec.size">安装包大小</dt><dd data-i18n="pc.size">约 261 MB</dd>
+                  <dt data-i18n="spec.version">当前版本</dt><dd>2.0</dd>
+                </dl>
+                <div class="detail-tags">
+                  <span data-i18n="pc.tag1">宽屏排版</span><span data-i18n="pc.tag2">滚动加载</span><span data-i18n="pc.tag3">深浅主题</span><span data-i18n="pc.tag4">自选安装磁盘</span>
+                </div>
+                <a class="detail-link" href="#download"><span data-i18n="pc.link">前往下载电脑端</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a>
+              </div>
+              <div class="feat-grid">
+                <article class="feat feat-wide">
+                  <div class="feat-head">
+                    <span class="feat-idx">01</span>
+                    <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 8h6M7 12h10"/></svg></span>
+                  </div>
+                  <h4 data-i18n="pc.f1.t">宽屏信息流</h4>
+                  <p class="feat-desc" data-i18n="pc.f1.d">把社区内容重新排进一块宽屏：左侧是栏目导航，右侧是图文卡片。帖子按发布时间自然排列，滚动到接近底部时自动加载更早的内容，不需要手动翻页。</p>
+                  <div class="feat-art" aria-hidden="true">
+                    <svg viewBox="0 0 360 112" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x=".6" y="4.6" width="358.8" height="102.8" rx="10" opacity=".28"/>
+                      <path d="M.6 20.6h358.8" opacity=".28"/>
+                      <circle cx="15" cy="12.6" r="2.4" opacity=".5"/><circle cx="24" cy="12.6" r="2.4" opacity=".34"/><circle cx="33" cy="12.6" r="2.4" opacity=".22"/>
+                      <path d="M72 21v86" opacity=".2"/>
+                      <rect x="14" y="32" width="48" height="7" rx="3.5" opacity=".52"/>
+                      <rect x="14" y="47" width="36" height="7" rx="3.5" opacity=".3"/>
+                      <rect x="14" y="62" width="42" height="7" rx="3.5" opacity=".2"/>
+                      <rect x="84" y="32" width="256" height="26" rx="6" opacity=".34"/>
+                      <rect x="94" y="41" width="76" height="8" rx="4" opacity=".55"/>
+                      <rect x="84" y="66" width="122" height="34" rx="6" opacity=".3"/>
+                      <rect x="94" y="76" width="56" height="6" rx="3" opacity=".45"/>
+                      <rect x="94" y="87" width="34" height="5" rx="2.5" opacity=".24"/>
+                      <rect x="218" y="66" width="122" height="34" rx="6" opacity=".3"/>
+                      <rect x="228" y="76" width="70" height="6" rx="3" opacity=".45"/>
+                      <rect x="228" y="87" width="30" height="5" rx="2.5" opacity=".24"/>
+                      <rect class="fa-blink" x="346" y="34" width="4" height="22" rx="2" fill="currentColor" stroke="none" opacity=".5"/>
+                    </svg>
+                  </div>
+                  <p class="feat-use"><b data-i18n="useLabel">用在哪</b><span data-i18n="pc.f1.u">坐下来慢慢逛的时候：读长文、看大图，一口气翻完几天的动态。</span></p>
+                </article>
+                <article class="feat feat-narrow">
+                  <div class="feat-head">
+                    <span class="feat-idx">02</span>
+                    <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.2"/><path d="M3 8.5h18"/><path d="M6.2 6.5h.01M8.8 6.5h.01"/></svg></span>
+                  </div>
+                  <h4 data-i18n="pc.f2.t">独立桌面窗口</h4>
+                  <p class="feat-desc" data-i18n="pc.f2.d">自带标题栏和窗口按钮，并记住上一次的窗口位置和大小。打开它就像打开一个本地应用，不会混进浏览器的一堆标签页里。</p>
+                  <div class="feat-art" aria-hidden="true">
+                    <svg viewBox="0 0 360 112" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x=".6" y=".6" width="358.8" height="110.8" rx="10" opacity=".24"/>
+                      <path d="M32 34V20h14M328 34V20h-14M32 78v14h14M328 78v14h-14" opacity=".42"/>
+                      <rect x="56" y="18" width="248" height="76" rx="8" opacity=".62"/>
+                      <path d="M56 36h248" opacity=".55"/>
+                      <rect x="70" y="24.5" width="34" height="7" rx="3.5" opacity=".5"/>
+                      <path d="M270 27h9M286 27h9" opacity=".45"/>
+                      <path d="M302 23l9 9m0-9l-9 9" opacity=".6"/>
+                      <rect x="70" y="48" width="72" height="8" rx="4" opacity=".45"/>
+                      <rect x="70" y="64" width="220" height="8" rx="4" opacity=".22"/>
+                      <rect x="70" y="78" width="150" height="8" rx="4" opacity=".16"/>
+                      <rect x="292" y="48" width="12" height="38" rx="3" fill="currentColor" stroke="none" opacity=".28"/>
+                    </svg>
+                  </div>
+                  <p class="feat-use"><b data-i18n="useLabel">用在哪</b><span data-i18n="pc.f2.u">把社区固定放在桌面上，随时最小化，也随时切回来。</span></p>
+                </article>
+                <article class="feat feat-narrow">
+                  <div class="feat-head">
+                    <span class="feat-idx">03</span>
+                    <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none" opacity=".7"/></svg></span>
+                  </div>
+                  <h4 data-i18n="pc.f3.t">深浅主题切换</h4>
+                  <p class="feat-desc" data-i18n="pc.f3.d">内置浅色和深色两套配色。在设置里切换后会重启一次客户端，并把选择保存下来，下次打开还是你上次选的那一套。</p>
+                  <div class="feat-art" aria-hidden="true">
+                    <svg viewBox="0 0 360 112" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x=".6" y=".6" width="358.8" height="110.8" rx="10" opacity=".24"/>
+                      <rect x="150" y="8" width="60" height="22" rx="11" opacity=".5"/>
+                      <circle cx="166" cy="19" r="7" fill="currentColor" stroke="none" opacity=".6"/>
+                      <circle cx="194" cy="19" r="2.4" opacity=".35"/>
+                      <rect x="22" y="38" width="144" height="64" rx="8" opacity=".55"/>
+                      <path d="M22 50h144" opacity=".4"/>
+                      <rect x="36" y="60" width="58" height="8" rx="4" opacity=".55"/>
+                      <rect x="36" y="76" width="110" height="6" rx="3" opacity=".26"/>
+                      <rect x="36" y="88" width="80" height="6" rx="3" opacity=".18"/>
+                      <circle cx="146" cy="45" r="4.5" opacity=".65"/>
+                      <path d="M146 36.5v2M146 51.5v2M137.5 45h2M152.5 45h2" opacity=".5"/>
+                      <rect x="194" y="38" width="144" height="64" rx="8" stroke-opacity=".5" fill="currentColor" fill-opacity=".07"/>
+                      <path d="M194 50h144" opacity=".35"/>
+                      <rect x="208" y="60" width="58" height="8" rx="4" opacity=".35"/>
+                      <rect x="208" y="76" width="110" height="6" rx="3" opacity=".2"/>
+                      <rect x="208" y="88" width="80" height="6" rx="3" opacity=".14"/>
+                      <path d="M313 38.5a7 7 0 1 0 6.5 11.2 5.9 5.9 0 0 1-6.5-11.2z" opacity=".6"/>
+                    </svg>
+                  </div>
+                  <p class="feat-use"><b data-i18n="useLabel">用在哪</b><span data-i18n="pc.f3.u">白天光线亮时用浅色，深夜或暗处用深色，屏幕不刺眼。</span></p>
+                </article>
+                <article class="feat feat-wide">
+                  <div class="feat-head">
+                    <span class="feat-idx">04</span>
+                    <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2v10.4m-3.8-3.8L12 13.6l3.8-3.8"/><path d="M4.2 16.8v2a1.6 1.6 0 0 0 1.6 1.6h12.4a1.6 1.6 0 0 0 1.6-1.6v-2"/></svg></span>
+                  </div>
+                  <h4 data-i18n="pc.f4.t">向导式安装</h4>
+                  <p class="feat-desc" data-i18n="pc.f4.d">安装过程是一步一步的向导：先选要安装到哪块磁盘，再确认安装目录，完成后自动在桌面创建快捷方式。不想装在系统盘，装到其他盘就行。</p>
+                  <div class="feat-art" aria-hidden="true">
+                    <svg viewBox="0 0 360 112" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x=".6" y=".6" width="358.8" height="110.8" rx="10" opacity=".24"/>
+                      <circle cx="24" cy="19" r="5" fill="currentColor" stroke="none" opacity=".55"/>
+                      <path d="M34 19h84" opacity=".24"/>
+                      <circle class="fa-blink" cx="128" cy="19" r="5" opacity=".8"/>
+                      <circle cx="128" cy="19" r="1.6" fill="currentColor" stroke="none"/>
+                      <path d="M138 19h84" opacity=".24"/>
+                      <circle cx="232" cy="19" r="5" opacity=".3"/>
+                      <rect x="16" y="38" width="190" height="16" rx="6" opacity=".22"/>
+                      <rect x="28" y="42" width="90" height="8" rx="4" opacity=".36"/>
+                      <rect x="166" y="42" width="28" height="8" rx="4" opacity=".2"/>
+                      <rect x="16" y="61" width="190" height="21" rx="6" opacity=".85"/>
+                      <path d="M27 71.5l4.5 4.5 8-9" opacity=".85"/>
+                      <rect x="45" y="67.5" width="92" height="8" rx="4" opacity=".58"/>
+                      <rect x="166" y="67.5" width="28" height="8" rx="4" opacity=".3"/>
+                      <rect x="16" y="89" width="190" height="14" rx="6" opacity=".2"/>
+                      <rect x="28" y="92.5" width="68" height="7" rx="3.5" opacity=".28"/>
+                      <rect x="222" y="38" width="122" height="66" rx="8" opacity=".26"/>
+                      <rect x="236" y="50" width="52" height="8" rx="4" opacity=".5"/>
+                      <rect x="236" y="70" width="94" height="8" rx="4" opacity=".22"/>
+                      <rect x="236" y="70" width="58" height="8" rx="4" fill="currentColor" stroke="none" opacity=".45"/>
+                      <rect x="236" y="88" width="38" height="6" rx="3" opacity=".3"/>
+                      <rect x="282" y="88" width="28" height="6" rx="3" opacity=".2"/>
+                    </svg>
+                  </div>
+                  <p class="feat-use"><b data-i18n="useLabel">用在哪</b><span data-i18n="pc.f4.u">第一次安装、或者 C 盘空间紧张时，自己决定软件装在哪里。</span></p>
+                </article>
+              </div>
+            </article>
+            <article id="mobile" class="detail-item" data-reveal>
+              <div class="detail-aside">
+                <div class="platform-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
+                </div>
+                <h3 class="detail-name"><em data-i18n="mb.name">手机端</em> <span>Android</span></h3>
+                <p class="detail-tagline" data-i18n="mb.tagline">轻巧随行，把社区装进口袋，随时随地打开。</p>
+                <p class="detail-desc" data-i18n="mb.desc">面向 Android 8.0 及以上手机的轻量客户端，安装包只有约 6.9 MB。界面按竖屏重新排布，单手就能完成浏览、评论和回复，和电脑端、网页端看到的是同一片社区。</p>
+                <dl class="detail-specs">
+                  <dt data-i18n="spec.installer">安装包</dt><dd>StartWardSetup.apk</dd>
+                  <dt data-i18n="spec.system">系统要求</dt><dd data-i18n="mb.req">Android 8.0 及以上</dd>
+                  <dt data-i18n="spec.size">安装包大小</dt><dd data-i18n="mb.size">约 6.9 MB</dd>
+                  <dt data-i18n="spec.version">当前版本</dt><dd>2.0</dd>
+                </dl>
+                <div class="detail-tags">
+                  <span data-i18n="mb.tag1">竖屏排版</span><span data-i18n="mb.tag2">单手操作</span><span data-i18n="mb.tag3">轻量安装</span><span data-i18n="mb.tag4">随时刷新</span>
+                </div>
+                <a class="detail-link" href="#download"><span data-i18n="mb.link">前往下载手机端</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a>
+              </div>
+              <div class="feat-grid">
+                <article class="feat feat-wide">
+                  <div class="feat-head">
+                    <span class="feat-idx">01</span>
+                    <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.8" width="10" height="18.4" rx="2.4"/><path d="M10.2 8h3.6M10.2 11.4h3.6M10.2 14.8h2.2"/></svg></span>
+                  </div>
+                  <h4 data-i18n="mb.f1.t">随时随地打开</h4>
+                  <p class="feat-desc" data-i18n="mb.f1.d">把社区装进手机。通勤路上、排队等候、午休的几分钟，拿出来点亮屏幕就能看到大家此刻在聊什么，不用等回到电脑前。</p>
+                  <div class="feat-art" aria-hidden="true">
+                    <svg viewBox="0 0 360 112" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x=".6" y="8.6" width="358.8" height="94.8" rx="10" opacity=".24"/>
+                      <rect x="150" y="18" width="60" height="110" rx="12" opacity=".6"/>
+                      <path d="M174 25h12" opacity=".45"/>
+                      <rect x="158" y="33" width="44" height="24" rx="4" opacity=".5"/>
+                      <rect x="158" y="62" width="44" height="34" rx="4" opacity=".3"/>
+                      <rect x="164" y="70" width="24" height="5" rx="2.5" opacity=".45"/>
+                      <rect x="164" y="80" width="32" height="5" rx="2.5" opacity=".24"/>
+                      <rect x="46" y="38" width="72" height="22" rx="11" opacity=".38"/>
+                      <rect x="56" y="45.5" width="34" height="7" rx="3.5" opacity=".55"/>
+                      <path d="M118 49h32" stroke-dasharray="3 5" opacity=".38"/>
+                      <rect x="66" y="68" width="62" height="20" rx="10" opacity=".2"/>
+                      <rect x="76" y="74.5" width="28" height="7" rx="3.5" opacity=".34"/>
+                      <rect x="228" y="44" width="86" height="22" rx="11" opacity=".38"/>
+                      <rect x="238" y="51.5" width="48" height="7" rx="3.5" opacity=".55"/>
+                      <path d="M210 49h18" stroke-dasharray="3 5" opacity=".38"/>
+                      <rect x="242" y="74" width="62" height="20" rx="10" opacity=".2"/>
+                      <rect x="252" y="80.5" width="30" height="7" rx="3.5" opacity=".34"/>
+                    </svg>
+                  </div>
+                  <p class="feat-use"><b data-i18n="useLabel">用在哪</b><span data-i18n="mb.f1.u">碎片时间里随手刷一刷，补上不在电脑前错过的那部分。</span></p>
+                </article>
+                <article class="feat feat-narrow">
+                  <div class="feat-head">
+                    <span class="feat-idx">02</span>
+                    <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.8" width="10" height="18.4" rx="2.4"/><path d="M10.2 8h3.6M10.2 11.4h3.6M10.2 14.8h2.2"/></svg></span>
+                  </div>
+                  <h4 data-i18n="mb.f2.t">竖屏专属布局</h4>
+                  <p class="feat-desc" data-i18n="mb.f2.d">不是把电脑界面直接缩小，而是针对手机屏幕重新排版：图片铺满宽度，作者和操作按钮放在拇指够得到的位置。</p>
+                  <div class="feat-art" aria-hidden="true">
+                    <svg viewBox="0 0 360 112" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x=".6" y=".6" width="358.8" height="110.8" rx="10" opacity=".24"/>
+                      <rect x="140" y="10" width="80" height="112" rx="13" opacity=".6"/>
+                      <rect x="148" y="18" width="64" height="42" rx="5" opacity=".4"/>
+                      <path d="M158 52l12-13 9 8 8-6 15 11" opacity=".5"/>
+                      <circle cx="158" cy="72" r="5" opacity=".6"/>
+                      <rect x="168" y="68.5" width="44" height="7" rx="3.5" opacity=".55"/>
+                      <rect x="148" y="84" width="56" height="5" rx="2.5" opacity=".24"/>
+                      <circle cx="155" cy="99" r="3.4" opacity=".55"/><circle cx="180" cy="99" r="3.4" opacity=".4"/><circle cx="205" cy="99" r="3.4" opacity=".28"/>
+                      <path d="M96 112c3-23 19-36 36-37" opacity=".34"/>
+                      <path d="M264 112c-3-23-19-36-36-37" opacity=".34"/>
+                      <path d="M40 62h34M40 76h22" opacity=".18"/>
+                    </svg>
+                  </div>
+                  <p class="feat-use"><b data-i18n="useLabel">用在哪</b><span data-i18n="mb.f2.u">站着、走着、只用一只手，也能顺畅地滑完一整屏。</span></p>
+                </article>
+                <article class="feat feat-narrow">
+                  <div class="feat-head">
+                    <span class="feat-idx">03</span>
+                    <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2v10.4m-3.8-3.8L12 13.6l3.8-3.8"/><path d="M4.2 16.8v2a1.6 1.6 0 0 0 1.6 1.6h12.4a1.6 1.6 0 0 0 1.6-1.6v-2"/></svg></span>
+                  </div>
+                  <h4 data-i18n="mb.f3.t">轻量安装包</h4>
+                  <p class="feat-desc" data-i18n="mb.f3.d">安装包只有约 6.9 MB，下载用不了多久，装完占用的存储也很少，不必为了一个客户端腾出几个 G 的空间。</p>
+                  <div class="feat-art" aria-hidden="true">
+                    <svg viewBox="0 0 360 112" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x=".6" y=".6" width="358.8" height="110.8" rx="10" opacity=".24"/>
+                      <rect x="34" y="22" width="72" height="68" rx="9" opacity=".55"/>
+                      <path d="M34 38h72" opacity=".45"/>
+                      <rect x="48" y="48" width="44" height="8" rx="4" opacity=".45"/>
+                      <path d="M70 64v14m-6-5l6 6 6-6" opacity=".6"/>
+                      <rect x="136" y="30" width="198" height="12" rx="6" opacity=".22"/>
+                      <rect x="136" y="50" width="132" height="12" rx="6" opacity=".22"/>
+                      <rect x="136" y="70" width="26" height="12" rx="6" fill="currentColor" stroke="none" opacity=".65"/>
+                      <rect x="172" y="72" width="42" height="8" rx="4" opacity=".24"/>
+                      <path d="M136 96h198" stroke-dasharray="2 6" opacity=".24"/>
+                    </svg>
+                  </div>
+                  <p class="feat-use"><b data-i18n="useLabel">用在哪</b><span data-i18n="mb.f3.u">流量不多、存储紧张，或者手头是一台配置不高的旧手机。</span></p>
+                </article>
+                <article class="feat feat-wide">
+                  <div class="feat-head">
+                    <span class="feat-idx">04</span>
+                    <span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 8h14M5 16h14" opacity=".9"/><circle cx="12" cy="8" r="2.2" fill="#0b0b0d"/><circle cx="12" cy="16" r="2.2" fill="#0b0b0d"/></svg></span>
+                  </div>
+                  <h4 data-i18n="mb.f4.t">动态随时掌握</h4>
+                  <p class="feat-desc" data-i18n="mb.f4.d">每次打开都会刷新社区里的最新内容，新发布的帖子、收到的评论和回复都会排在最前面，打开第一眼就能看到。</p>
+                  <div class="feat-art" aria-hidden="true">
+                    <svg viewBox="0 0 360 112" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x=".6" y=".6" width="358.8" height="110.8" rx="10" opacity=".24"/>
+                      <path d="M32 16v80" opacity=".22"/>
+                      <circle class="fa-blink" cx="32" cy="36" r="5.5" opacity=".7"/>
+                      <circle cx="32" cy="36" r="2" fill="currentColor" stroke="none"/>
+                      <rect x="52" y="20" width="200" height="34" rx="7" opacity=".38"/>
+                      <rect x="62" y="28" width="104" height="8" rx="4" opacity=".55"/>
+                      <rect x="62" y="42" width="64" height="6" rx="3" opacity=".3"/>
+                      <circle cx="32" cy="82" r="5" opacity=".32"/>
+                      <rect x="52" y="66" width="200" height="30" rx="7" opacity=".26"/>
+                      <rect x="62" y="74" width="72" height="8" rx="4" opacity=".45"/>
+                      <rect x="62" y="86" width="44" height="5" rx="2.5" opacity=".24"/>
+                      <rect x="266" y="25" width="74" height="24" rx="12" opacity=".4"/>
+                      <circle cx="281" cy="37" r="3.4" fill="currentColor" stroke="none" opacity=".8"/>
+                      <rect x="290" y="33.5" width="38" height="7" rx="3.5" opacity=".55"/>
+                      <rect x="278" y="71" width="62" height="22" rx="11" opacity=".22"/>
+                      <rect x="288" y="78.5" width="28" height="7" rx="3.5" opacity=".38"/>
+                    </svg>
+                  </div>
+                  <p class="feat-use"><b data-i18n="useLabel">用在哪</b><span data-i18n="mb.f4.u">不在电脑前也不掉队，随时知道社区里发生了什么。</span></p>
+                </article>
+              </div>
+            </article>
+          </div>
+          <div class="detail-docs" data-reveal>
+            <span class="detail-docs-label" data-i18n="docs.label">下载或使用前，请先阅读</span>
+            <a href="terms.html" data-doc="terms.html" target="_blank" rel="noopener noreferrer" data-i18n="docs.terms">用户协议</a>
+            <a href="privacy.html" data-doc="privacy.html" target="_blank" rel="noopener noreferrer" data-i18n="docs.privacy">隐私协议</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="download" class="section section-download" data-section aria-labelledby="download-title">
+        <div class="container">
+          <div class="download-head" data-reveal>
+            <div class="app-icon" aria-hidden="true"><img src="assets/startward-logo.svg" alt="" width="52" height="52" /></div>
+            <h2 id="download-title" class="section-title"><span class="mask"><span data-i18n="dl.title">下载 StartWard 开放社区</span></span></h2>
+            <p class="section-lede" data-i18n="dl.lede">电脑端与手机端安装包均已就绪，选择对应版本即可下载。</p>
+          </div>
+          <div class="download-grid platforms-grid" data-stagger>
+            <div class="download-block platform-card" data-reveal>
+              <div class="card-head">
+                <div class="platform-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                </div>
+                <div class="card-badge"><span data-i18n="dl.c1.badge">桌面客户端</span></div>
+              </div>
+              <h3 data-i18n="dl.c1.title">电脑端 · Windows</h3>
+              <p class="notice" data-i18n="dl.c1.notice">Windows 安装程序 StartWardSetup.exe，下载后双击运行安装。</p>
+              <ul class="card-points">
+                <li data-i18n="dl.c1.p1">宽屏信息流排版，向下滚动自动加载更多内容</li>
+                <li data-i18n="dl.c1.p2">深色 / 浅色主题一键切换，偏好跨重启保留</li>
+                <li data-i18n="dl.c1.p3">安装时可自由选择磁盘位置，并自动创建桌面快捷方式</li>
+              </ul>
+              <div class="card-foot">
+                <div class="card-meta"><span data-i18n="dl.v">版本 2.0</span><span data-i18n="dl.win">Windows 10 及以上</span><span data-i18n="dl.szpc">约 261 MB</span></div>
+                <a class="cta cta-solid" href="download/StartWardSetup.exe" download><span data-i18n="dl.c1.cta">下载电脑端</span><span class="cta-note">StartWardSetup.exe</span></a>
+              </div>
+            </div>
+            <div class="download-block platform-card" data-reveal>
+              <div class="card-head">
+                <div class="platform-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
+                </div>
+                <div class="card-badge"><span data-i18n="dl.c2.badge">移动客户端</span></div>
+              </div>
+              <h3 data-i18n="dl.c2.title">手机端 · Android</h3>
+              <p class="notice" data-i18n="dl.c2.notice">Android 安装程序 StartWardSetup.apk，下载后在手机上安装。</p>
+              <ul class="card-points">
+                <li data-i18n="dl.c2.p1">竖屏专属信息流布局，单手滑动顺手浏览</li>
+                <li data-i18n="dl.c2.p2">安装包轻巧，下载安装快捷，占用空间小</li>
+                <li data-i18n="dl.c2.p3">随时随地打开社区，不错过最新动态</li>
+              </ul>
+              <div class="card-foot">
+                <div class="card-meta"><span data-i18n="dl.v">版本 2.0</span><span data-i18n="dl.and">Android 8.0 及以上</span><span data-i18n="dl.szmb">约 6.9 MB</span></div>
+                <a class="cta cta-solid" href="download/StartWardSetup.apk" download><span data-i18n="dl.c2.cta">下载手机端</span><span class="cta-note">StartWardSetup.apk</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-main" data-reveal>
+        <div class="footer-brand">
+          <a class="footer-logo" href="index.html" aria-label="StartWard 开放社区 首页" data-i18n-aria="brandHome"><img src="assets/startward-logo.svg" alt="" width="32" height="32" loading="lazy" /><span data-i18n="brand">StartWard 开放社区</span></a>
+          <p class="footer-about" data-i18n="footer.p1">StartWard 开放社区是一个开放、友善的社区平台，在这里记录生活、分享兴趣、连接彼此，让每一个普通人都能找到同频的伙伴。</p>
+          <p class="footer-about" data-i18n="footer.p2">我们为 Windows 电脑端与 Android 手机端都提供了官方客户端，两端共享同一片社区、同一份内容，随时随地都能顺畅打开。</p>
+          <p class="footer-about" data-i18n="footer.p3">没有繁琐的门槛，也不制造喧嚣。愿这里成为你安放日常、发现新鲜、认真交流的一处角落。</p>
+        </div>
+        <nav class="footer-nav" aria-label="页脚导航" data-i18n-aria="footer.aria">
+          <div class="footer-column"><h2 data-i18n="footer.h1">探索</h2><p class="footer-note" data-i18n="footer.n1">了解这个社区</p><a href="index.html" data-i18n="nav.home">首页</a><a href="#details" data-i18n="nav.about">关于</a><a href="#pc" data-i18n="nav.pc">电脑端</a><a href="#mobile" data-i18n="nav.mobile">手机端</a><a href="#download" data-i18n="nav.download">下载</a></div>
+          <div class="footer-column"><h2 data-i18n="footer.h2">客户端</h2><p class="footer-note" data-i18n="footer.n2">选择适合你的端</p><a href="download/StartWardSetup.exe" download data-i18n="footer.l.pc">电脑端 · Windows</a><a href="download/StartWardSetup.apk" download data-i18n="footer.l.mb">手机端 · Android</a><a href="https://wml.niuclande.cn" target="_blank" rel="noopener noreferrer" data-i18n="footer.l.web">网页端 · 在线使用</a></div>
+          <div class="footer-column"><h2 data-i18n="footer.h3">协议</h2><p class="footer-note" data-i18n="footer.n3">使用前请先阅读</p><a href="terms.html" data-doc="terms.html" target="_blank" rel="noopener noreferrer" data-i18n="docs.terms">用户协议</a><a href="privacy.html" data-doc="privacy.html" target="_blank" rel="noopener noreferrer" data-i18n="docs.privacy">隐私协议</a></div>
+          <div class="footer-column footer-info"><h2 data-i18n="footer.h4">版本</h2><p class="footer-note" data-i18n="footer.n4">当前的客户端版本</p><span data-i18n="footer.v">版本 2.0</span><span data-i18n="footer.updated">更新于 2026.12</span><span data-i18n="footer.plat">Windows · Android · 网页</span></div>
+        </nav>
+      </div>
+      <div class="container footer-bottom">
+        <p data-i18n="footer.copy">© 2026 StartWard 开放社区 保留所有权利</p>
+      </div>
+    </footer>
+    <script>
+      /* 卡片悬浮：光斑跟随指针 */
+      (function () {
+        var cards = document.querySelectorAll(".feat, .platform-card");
+        for (var i = 0; i < cards.length; i++) {
+          (function (card) {
+            card.addEventListener("pointermove", function (e) {
+              var r = card.getBoundingClientRect();
+              card.style.setProperty("--mx", Math.round(e.clientX - r.left) + "px");
+              card.style.setProperty("--my", Math.round(e.clientY - r.top) + "px");
+            });
+          })(cards[i]);
+        }
+      })();
+    </script>
+    <script>
+      /* 中英文同页切换：不跳转页面、不依赖 en/ 子目录能否访问，点击后立即生效并记住选择 */
+      (function () {
+        var EN = {
+          metaTitle: "StartWard — Open Community",
+          metaDesc: "StartWard is an open, friendly community platform. Download the official client for Windows or Android, or use it on the web.",
+          skip: "Skip to content",
+          brand: "StartWard Open Community",
+          brandHome: "StartWard Open Community home",
+          navMain: "Main navigation",
+          navClients: "Clients",
+          "nav.home": "Home",
+          "nav.about": "About",
+          "nav.pc": "Desktop",
+          "nav.mobile": "Mobile",
+          "nav.download": "Download",
+          "cta.web": "Use web version",
+          "cta.pcDown": "Download for desktop",
+          "cta.mobileDown": "Download for mobile",
+          "hero.title": "StartWard Open Community",
+          "hero.lede": "An open, friendly community platform to record your days, share your interests, and connect with people who get you. The desktop and mobile clients are both ready to download.",
+          "heroIdx.pc": "Desktop",
+          "heroIdx.pcSub": "Explore desktop features",
+          "heroIdx.mobile": "Mobile",
+          "heroIdx.mobileSub": "Explore mobile features",
+          "heroIdx.web": "Web",
+          "heroIdx.webSub": "Use online, no download needed",
+          "about.eyebrow": "About StartWard",
+          "about.title": "An open, friendly<br />community platform",
+          "about.quote": "Record life · Share interests · Connect",
+          "about.s1": "clients in sync",
+          "about.s2": "interest topics",
+          "about.s3": "ads or algorithm feeds",
+          "about.p": "StartWard is a community platform made for everyday people. Write down what is on your mind, share the photos you love, or simply wander through other people’s days. Content flows in time order — no algorithmic feed, no ads.",
+          "about.c1": "Post text and photos",
+          "about.c2": "Browse by interest",
+          "about.c3": "Organize with tags",
+          "about.c4": "Comment and reply",
+          "about.c5": "A timeline of your own",
+          "about.c6": "Search your old posts",
+          "about.c7": "Synced on desktop, mobile &amp; web",
+          "about.c8": "Light and dark themes",
+          "about.c9": "No ads or forced sharing",
+          "about.c10": "A feed in time order",
+          "about.c11": "Any mix of text and images",
+          "about.c12": "An open, friendly atmosphere",
+          "details.eyebrow": "Details",
+          "details.title": "Desktop &amp; Mobile",
+          "details.lede": "One community, two ways in. See what each client can do, then pick the version that fits you.",
+          "spec.installer": "Installer",
+          "spec.system": "Requires",
+          "spec.size": "Package size",
+          "spec.version": "Version",
+          "useLabel": "Best for",
+          "docs.label": "Please read before downloading or using",
+          "docs.terms": "Terms of Service",
+          "docs.privacy": "Privacy Policy",
+
+          "pc.name": "Desktop",
+          "pc.tagline": "Immersive on a big screen — the full community experience built for desktop.",
+          "pc.desc": "A standalone client built for Windows 10 and later, so you no longer have to open a browser first. Once installed it is a window that is always ready: a wide layout, continuous loading, light and dark themes, and a setup wizard you only go through once.",
+          "pc.req": "Windows 10 or later",
+          "pc.size": "~261 MB",
+          "pc.tag1": "Wide layout",
+          "pc.tag2": "Auto-load feed",
+          "pc.tag3": "Light &amp; dark",
+          "pc.tag4": "Choose install drive",
+          "pc.link": "Download for desktop",
+          "pc.f1.t": "Wide-screen feed",
+          "pc.f1.d": "Community content is laid out for a wide display: section navigation on the left, post cards on the right. Posts sit in time order, and as you near the bottom earlier posts load automatically — no manual paging.",
+          "pc.f1.u": "Slow browsing sessions: long reads, large photos, catching up on several days of posts in one go.",
+          "pc.f2.t": "Its own desktop window",
+          "pc.f2.d": "It has its own title bar and window buttons, and remembers the last window position and size. Opening it feels like opening a local app, not another tab lost in your browser.",
+          "pc.f2.u": "Keep the community on your desktop and switch back to it whenever you like.",
+          "pc.f3.t": "Light &amp; dark themes",
+          "pc.f3.d": "Two palettes built in: light and dark. Switching in settings restarts the client once and saves your choice, so the next launch looks the way you left it.",
+          "pc.f3.u": "Light for bright daytime rooms, dark for late nights — easy on the eyes either way.",
+          "pc.f4.t": "Guided installer",
+          "pc.f4.d": "Setup walks you through it step by step: pick the drive first, confirm the install folder, and a desktop shortcut is created for you when it finishes. If the system drive is short on space, install somewhere else.",
+          "pc.f4.u": "First-time setup, or when the C: drive is running low — you decide where it goes.",
+
+          "mb.name": "Mobile",
+          "mb.tagline": "Light and ready to go — the community in your pocket, wherever you are.",
+          "mb.desc": "A lightweight client for Android 8.0 and later; the package is only about 6.9 MB. The interface is rebuilt for portrait screens, so browsing, commenting and replying all work with one hand — and it is the same community you see on desktop and web.",
+          "mb.req": "Android 8.0 or later",
+          "mb.size": "~6.9 MB",
+          "mb.tag1": "Portrait layout",
+          "mb.tag2": "One-handed",
+          "mb.tag3": "Lightweight",
+          "mb.tag4": "Always fresh",
+          "mb.link": "Download for mobile",
+          "mb.f1.t": "Open anytime, anywhere",
+          "mb.f1.d": "The community fits in your phone. On the commute, in a queue, or during a short break, light up the screen and see what people are talking about right now — no need to wait until you are back at a computer.",
+          "mb.f1.u": "A quick scroll in spare moments, catching up on what you missed away from your desk.",
+          "mb.f2.t": "Made for portrait screens",
+          "mb.f2.d": "Not a shrunken desktop layout: everything is rearranged for a phone, with photos filling the width and author and action buttons within thumb reach.",
+          "mb.f2.u": "Standing, walking, one hand only — still a smooth scroll through a full screen.",
+          "mb.f3.t": "A lightweight installer",
+          "mb.f3.d": "The package is about 6.9 MB, downloads in moments and takes up very little storage — no need to clear gigabytes for one client.",
+          "mb.f3.u": "Limited data, tight storage, or an older phone with modest specs.",
+          "mb.f4.t": "Keep up with every post",
+          "mb.f4.d": "Every launch refreshes the latest content. New posts, comments and replies appear at the top, so you see them at a glance.",
+          "mb.f4.u": "Stay in the loop away from your computer and know what is happening in the community.",
+
+          "dl.title": "Download StartWard",
+          "dl.lede": "Desktop and mobile installers are ready. Choose the version that fits your device.",
+          "dl.c1.badge": "Desktop client",
+          "dl.c1.title": "Desktop · Windows",
+          "dl.c1.notice": "Windows installer StartWardSetup.exe — download and double-click to install.",
+          "dl.c1.p1": "Wide-screen feed layout; scrolling down loads more posts automatically",
+          "dl.c1.p2": "Light and dark themes, remembered across restarts",
+          "dl.c1.p3": "Choose the install drive during setup, with a desktop shortcut created automatically",
+          "dl.v": "Version 2.0",
+          "dl.win": "Windows 10 or later",
+          "dl.szpc": "~261 MB",
+          "dl.c1.cta": "Download for desktop",
+          "dl.c2.badge": "Mobile client",
+          "dl.c2.title": "Mobile · Android",
+          "dl.c2.notice": "Android installer StartWardSetup.apk — download and install it on your phone.",
+          "dl.c2.p1": "Portrait-first feed layout, easy one-handed scrolling",
+          "dl.c2.p2": "A lightweight package that downloads and installs quickly",
+          "dl.c2.p3": "Open the community anywhere, never miss an update",
+          "dl.and": "Android 8.0 or later",
+          "dl.szmb": "~6.9 MB",
+          "dl.c2.cta": "Download for mobile",
+
+          "footer.aria": "Footer navigation",
+          "footer.p1": "StartWard is an open, friendly community platform — a place to record your days, share what you love, and connect with people on the same wavelength.",
+          "footer.p2": "Official clients are available for both Windows and Android. They share the same community and the same content, so you can pick up right where you left off.",
+          "footer.p3": "No complicated rules and no noise. May this be a quiet corner where you keep your everyday life, discover something new, and talk with people who care.",
+          "footer.h1": "Explore",
+          "footer.n1": "Get to know the community",
+          "footer.h2": "Clients",
+          "footer.n2": "Pick the one that fits you",
+          "footer.l.pc": "Desktop · Windows",
+          "footer.l.mb": "Mobile · Android",
+          "footer.l.web": "Web · Use online",
+          "footer.h3": "Policies",
+          "footer.n3": "Read before you start",
+          "footer.h4": "Version",
+          "footer.n4": "Current client release",
+          "footer.v": "Version 2.0",
+          "footer.updated": "Updated 2026.12",
+          "footer.plat": "Windows · Android · Web",
+          "footer.copy": "© 2026 StartWard. All rights reserved."
+        };
+
+        var root = document.documentElement;
+        var zhCache = {};
+        var zhTitle = document.title;
+        var descEl = document.querySelector('meta[name="description"]');
+        var zhDesc = descEl ? descEl.getAttribute("content") : "";
+        var btn = document.getElementById("langToggle");
+        var lang = "zh";
+
+        try {
+          var m = location.search.match(/[?&]lang=(en|zh)(?:&|$)/);
+          var saved = null;
+          try { saved = localStorage.getItem("sw-lang"); } catch (e) {}
+          lang = (m && m[1]) || saved || "zh";
+        } catch (e) { lang = "zh"; }
+
+        function apply(l) {
+          var i, el, key, nodes = document.querySelectorAll("[data-i18n]");
+          for (i = 0; i < nodes.length; i++) {
+            el = nodes[i]; key = el.getAttribute("data-i18n");
+            if (!(key in zhCache)) zhCache[key] = el.innerHTML;
+            el.innerHTML = l === "en" && key in EN ? EN[key] : zhCache[key];
+          }
+          var arias = document.querySelectorAll("[data-i18n-aria]");
+          for (i = 0; i < arias.length; i++) {
+            el = arias[i]; key = el.getAttribute("data-i18n-aria");
+            if (!(key in zhCache)) zhCache[key] = el.getAttribute("aria-label") || "";
+            el.setAttribute("aria-label", l === "en" && key in EN ? EN[key] : zhCache[key]);
+          }
+          root.lang = l === "en" ? "en" : "zh-CN";
+          document.title = l === "en" ? EN.metaTitle : zhTitle;
+          if (descEl) descEl.setAttribute("content", l === "en" ? EN.metaDesc : zhDesc);
+          if (btn) {
+            btn.textContent = l === "en" ? "中文" : "EN";
+            btn.setAttribute("lang", l === "en" ? "zh-CN" : "en");
+            btn.setAttribute("aria-label", l === "en" ? "切换为中文" : "Switch to English");
+          }
+          try {
+            if (history.replaceState) {
+              var u = new URL(location.href);
+              if (l === "en") u.searchParams.set("lang", "en"); else u.searchParams.delete("lang");
+              history.replaceState(null, "", u.href);
+            }
+          } catch (e) {}
+        }
+
+        apply(lang);
+
+        if (btn) {
+          btn.addEventListener("click", function () {
+            lang = lang === "en" ? "zh" : "en";
+            try { localStorage.setItem("sw-lang", lang); } catch (e) {}
+            apply(lang);
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
